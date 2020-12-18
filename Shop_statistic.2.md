@@ -1,3 +1,417 @@
+##  **Shop_schedule**
+
+**Описание** 
+
+Сервис предназначен для формирования режима, графика работы пункта выдачи и курьера
+
+#### Режим работы пункта выдачи (shopShedule)
+
+**Модель данных**
+
+| Поле             | Тип       | Описание                               | Пример                               |
+| ---------------- | --------- | -------------------------------------- | ------------------------------------ |
+| shopId           | uuid      | Уникальный идентификатор пункта выдачи | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| dayOfWeek        | char(255) | День недели                            | monday                               |
+| shiftName        | char(255) | Название рабочей смены                 | morning                              |
+| workingHoursFrom | datetime  | Время начала смены                     | 2017-05-29T11:58:59.000Z             |
+| workingHoursTo   | datetime  | Время завершения смены                 | 2017-05-29T11:58:59.000Z             |
+
+##### API
+
+###### Получение режимов работ пунктов выдачи
+
+GET /shop_schedule/{?merchantId,cityId,areaId, shopId,limit,page,sort}
+
+**response**
+
+Body
+
+```
+ [{
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]     
+   }]
+ }]
+```
+
+###### Получение режима работы пункта выдачи
+
+GET /shop_schedule/{?shopId} 
+
+**response**
+
+Body
+
+```
+ {
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Передача режима работы пункта выдачи
+
+POST /shop_schedule/{?shopId} 
+
+request  
+
+```
+ {
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+
+
+###### Изменение режима работы пункта выдачи
+
+PUT /shop_schedule/{?shopId} 
+
+**request** 
+
+Body
+
+```
+ {
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shopShedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Удаление режима работы пункта выдачи 
+
+DELETE /shop_shedule({?shopId})
+
+#### Режим работы курьера 
+
+**Модель данных**
+
+| Поле             | Тип       | Описание                                    | Пример                               |
+| ---------------- | --------- | ------------------------------------------- | ------------------------------------ |
+| agentId          | uuid      | Уникальный идентификатор курьера            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| dayOfWeek        | char(255) | День недели                                 | monday                               |
+| shiftName        | char(255) | Название смены                              | morning                              |
+| workingHoursFrom | datetime  | Время начала смены                          | 2017-05-29T11:58:59.000Z             |
+| workingHoursTo   | datetime  | Время завершения смены                      | 2017-05-29T11:58:59.000Z             |
+| updateAt         | datetime  | Дата редактирования графика работы магазина | 2017-05-29T11:58:59.000Z             |
+
+##### API
+
+###### Получение режима работы курьера
+
+GET /agent_schedule/{?agentId} 
+
+**response**
+
+Body
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "agentShedule": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Изменение режима работы курьера
+
+PUT /agent_schedule/{?agentId} 
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "agentShedule": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Передача режима работы курьера
+
+POST /agent_schedule/{?agentId} 
+
+request 
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "agentShedule": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+
+
+###### Удаление режима работы курьера
+
+DELETE /agent_schedule/{?agentId}
+
+
+
+#### График работы пункта выдачи по дням (shopPlans)
+
+Модель данных
+
+| Поле              | Тип       | Описание                                      | Пример                               |
+| ----------------- | --------- | --------------------------------------------- | ------------------------------------ |
+| shopId            | uuid      | Уникальный идентификатор пункта выдачи        | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| shopDate          | datetime  | Дата работы пункта выдачи                     | 2017-06-17T21:00:00Z                 |
+| shopAgentsBalance | num       | Потребность в курьерах                        | -2                                   |
+| swiftId           | uuid      | Уникальный идентификатор смены графика работы | 37829de0-4459-11e7-80e3-005056ae0185 |
+| swiftName         | char(255) | Название смены                                | morning                              |
+| workingHoursFrom  | num       | Время начала работы по графику                | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| workingHoursTo    | num       | Время завершения работы по графику            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+
+##### API
+
+###### Получение графиков работ пунктов выдачи по дням с фильтром
+
+GET /shop_plans/{?merchantId, cityId, areaId, shopId,  shopStartDate, shopEndDate}
+
+**response**
+
+Body
+
+```
+ [{
+  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  shopDate: "2017-06-17T21:00:00Z",
+  shopAgentsBalance: -2,
+  planShopShifts: [{
+    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    swiftName: "morning",
+    workingHoursFrom: "2017-05-29T12:28:53.000Z",
+    workingHoursTo: "2017-05-29T12:28:53.000Z"
+  }]
+}]
+```
+
+###### Получение графика работы пункта выдачи по дням
+
+GET /shop_plans_day/{?shopId, shopStartDate, shopEndDate}
+
+**response**
+
+Body
+
+```
+{
+  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  shopDate: "2017-06-17T21:00:00Z",
+  shopAgentsBalance: -2,
+  planShopShifts: [{
+    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    swiftName: "morning",
+    workingHoursFrom: "2017-05-29T12:28:53.000Z",
+    workingHoursTo: "2017-05-29T12:28:53.000Z"
+  }]
+}
+```
+
+###### Изменение смены графика пункты выдачи
+
+PUT /shop_plan_swift/{?shiftId} 
+
+```
+{
+  planShopShifts: [{
+  	shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    swiftName: "morning",
+    workingHoursFrom: "2017-05-29T12:28:53.000Z",
+    workingHoursTo: "2017-05-29T12:28:53.000Z"
+  }],
+}
+```
+
+
+
+#### График работы пункта выдачи по часам 
+
+##### API
+
+| Поле              | Тип      | Описание                                         | Пример                               |
+| ----------------- | -------- | ------------------------------------------------ | ------------------------------------ |
+| shopId            | uuid     | Уникальный идентификатор пункта выдачи           | 37829de0-4459-11e7-80e3-005056ae0185 |
+| shopDate          | datetime | Дата работы пункта выдачи                        | 2017-05-29T11:58:59.000Z             |
+| hourId            | uuid     | Уникальный идентификатор рабочего часа           | 37829de0-4459-11e7-80e3-005056ae0185 |
+| hour              | num      | Рабочий час (от 1 до 24)                         | 3                                    |
+| hourAgentsBalance | num      | Потребность в курьерах на час                    | -5                                   |
+| expectedOrders    | num      | Ожидаемое количество заказов                     | 10                                   |
+| factAgents        | num      | Количество агентов в графике                     | 5                                    |
+| needAgents        | num      | Необходимое количество агентов                   | 6                                    |
+| statAgents        | num      | Статистически зафиксированное количество агентов | 6                                    |
+| agentWorkLoad     | float    | Коэффициент загруженности агента                 | 3.5                                  |
+
+###### Получение графика работы пункта выдачи по часам дня
+
+GET /shop_plans_hours/{?shopId, shopDateId}
+
+```
+{
+  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  shopDate: "2017-06-17T21:00:00Z",
+  planShopHours: [{
+    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    hour: 1,
+    hourAgentsBalance: 1,
+    expectedOrders: 10,
+    factAgents: 3,
+    needAgents: 5,
+    statAgents: 3,
+    agentWorkload: 3,2
+  }]
+}
+```
+
+###### Изменение настроек количества курьеров на конкретный час пункта выдачи
+
+PUT /shop_plan_hour_couriers/{?hourId} 
+
+```
+{
+ planShopHours: [{
+    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    hour: 1,
+    hourAgentsBalance: 1,
+    expectedOrders: 10,
+    factAgents: 3,
+    needAgents: 5,
+    statAgents: 3,
+    agentWorkload: 3,2
+  },
+}
+
+```
+
+###### Удаление графика работы пункта выдачи по дням
+
+###### Удаление графика работы пункта выдачи по часам
+
+#### График работы курьера
+
+| Поле             | Тип       | Описание                        | Пример                               |
+| ---------------- | --------- | ------------------------------- | ------------------------------------ |
+| agentId          | uuid      | Уникальный идентификатор агента | 37829de0-4459-11e7-80e3-005056ae0185 |
+| agentPlanDate    | datetime  | Дата (день по графику)          | 2017-06-17T21:00:00Z                 |
+| dayOfWeek        | char(255) | День недели                     | monday                               |
+| shiftName        | char(255) | Название смены                  | morning                              |
+| workingHoursFrom | num       | Время начала смены              | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| workingHoursTo   | num       | Время завершения смены          | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+
+##### API
+
+###### Получение графика работы курьера
+
+GET /agent_plan/{?agentId} 
+
+**response**
+
+body
+
+```
+ { 
+ "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  "agentPlanDate": "2017-06-17T21:00:00Z",
+   "plan": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Передача графика работы курьера 
+
+POST  /agent_plan/{?agentId} 
+
+request 
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "agentPlanDate": "2017-06-17T21:00:00Z",
+   "plan": [{
+     "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Изменение графика работы курьера 
+
+PUT /agent_plan/{?agentId} 
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "agentPlanDate": "2017-06-17T21:00:00Z",
+   "plan": [{
+     "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### Удаление графика работы курьера
+
+DELETE  /agent_plan/{?agentId} 
+
 ## Shop_statistic
 
 ### Описание 
@@ -62,283 +476,33 @@ GET /shop_statstic{?shopid}
 }]
 ```
 
-##  **Shop_schedule**
-
-**Описание** 
-
-Сервис предназначен для формирования режима, графика работы пункта выдачи и курьера
-
-### Модели данных
-
-**Режим работы пункта выдачи** (schedule)
-
-| Поле             | Тип       | Описание                                    | Пример                               |
-| ---------------- | --------- | ------------------------------------------- | ------------------------------------ |
-| id               | uuid      | Уникальный идентификатор                    | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| shopId           | uuid      | Уникальный идентификатор пункта выдачи      | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| merchantId       | uuid      | Уникальный идентификатор компании           | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| cityId           | uuid      | Уникальный идентификатор города             | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| areaId           | uuid      | Уникальный идентификатор локации            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| dayOfWeek        | char(255) | День недели                                 | monday                               |
-| workShift        | char(255) | Название смены                              | morning                              |
-| workingHoursFrom | datetime  | Время начала работы                         | 2017-05-29T11:58:59.000Z             |
-| workingHoursTo   | datetime  | Время завершения работы                     | 2017-05-29T11:58:59.000Z             |
-| updateAt         | datetime  | Дата редактирования графика работы магазина | 2017-05-29T11:58:59.000Z             |
-
-**График работы пункта выдачи** **по дням** (shopPlans)
-
-| Поле             | Тип      | Описание                                              | Пример                               |
-| ---------------- | -------- | ----------------------------------------------------- | ------------------------------------ |
-| id               | uuid     | Уникальный идентификатор                              | 37829de0-4459-11e7-80e3-005056ae0185 |
-| shopId           | uuid     | Уникальный идентификатор пункта выдачи                | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| balance          | num      | Потребность в курьерах                                |                                      |
-| date             | datetime | Дата работы пункта выдачи                             | 2017-06-17T21:00:00Z                 |
-| workingHoursFrom | num      | Время начала работы по графику                        | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| workingHoursTo   | num      | Время завершения работы по графику                    | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| planSwiftId      | uuid     | Уникальный идентификатор смены графика работы         |                                      |
-| planHoursId      | uuid     | Уникальный идентификатор рабочего часа графика работы |                                      |
-| hours            | num      | Количество рабочих часов в день                       | 6                                    |
-|                  |          |                                                       |                                      |
-
-**Часы работы пункт выдачи**
-
-| Поле            | Тип       | Описание                                          | Пример                               |
-| --------------- | --------- | ------------------------------------------------- | ------------------------------------ |
-| id              | uuid      | Уникальный идентификатор                          | 37829de0-4459-11e7-80e3-005056ae0185 |
-| shopPlanId      | uuid      | Уникальный идентификатор графика работы           | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| workShift       | char(255) | Название рабочей смены                            | morning                              |
-| periodStart     | datetime  | Время начала смены                                | 2017-05-29T11:58:59.000Z             |
-| periodEnd       | datetime  | Время конца смены                                 | 2017-05-29T11:58:59.000Z             |
-| statOrdersCount | num       | Кол-во заказов статистика                         | 10                                   |
-| factOrdersCount | num       | Фактическое количество заказов на смену (по DONE) | 8                                    |
-| statAgentsCount | num       | Кол-во курьеров статистика                        | 3                                    |
-| normOrdersCount | num       | Нормативное количество заказов на смену           | 12                                   |
-| planAgentsCount | num       | Кол-во курьеров в графике                         | 5                                    |
-| factAgentsCount | num       | Кол-во агентов факт (по DONE)                     | 6                                    |
-
-**Курьеры на смене**
-
-| Поле            | Тип      | Описание                                          | Пример                               |
-| --------------- | -------- | ------------------------------------------------- | ------------------------------------ |
-| id              | uuid     | Уникальный идентификатор                          | 37829de0-4459-11e7-80e3-005056ae0185 |
-| shopPlanId      | uuid     | Уникальный идентификатор графика работы           | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| agentId         | uuid     | Уникальный идентификатор агента                   | 37829de0-4459-11e7-80e3-005056ae0185 |
-| periodStart     | datetime | Время начала смены                                | 2017-05-29T11:58:59.000Z             |
-| periodEnd       | datetime | Время завершения смены                            | 2017-05-29T11:58:59.000Z             |
-| factAgentsCount | num      | Фактическое количество заказов на смену (по DONE) | 5                                    |
+##  
 
-### **API**
 
-#### Получение режимов работ пунктов выдачи
 
-GET /shop_schedule/{?merchantId,cityId,areaId, shopId,limit,page,sort}
 
-**response**
 
-Body
 
-```
- [{
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
-   "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
-       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
-       "workingHoursTo": "2017-05-29T19:28:53.000Z"
-     }]     
-   }]
- }]
-```
 
-#### Получение режима работы пункта выдачи
 
-GET /shop_schedule/{?shopId} 
 
-**response**
 
-Body
 
-```
- {
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
-   "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
-       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
-       "workingHoursTo": "2017-05-29T19:28:53.000Z"
-     }]
-   }]
- }
-```
 
-#### Изменение режима работы пункта выдачи
 
-PUT /shop_schedule/{?shopId} 
 
-**request** 
 
-Body
 
-```
- {
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
-   "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
-       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
-       "workingHoursTo": "2017-05-29T19:28:53.000Z"
-     }]
-   }]
- }
 
-```
 
-#### Удаление режима работы пункта выдачи
 
-DELETE /shop_shedule({?shopId})
 
 
 
-#### Получение режима работы курьера
 
 
 
-**response**
 
-Body
-
-```
- {
-   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
-   "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
-       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
-       "workingHoursTo": "2017-05-29T19:28:53.000Z"
-     }]
-   }]
- }
-```
-
-
-
-#### Получение графика работы пунктов выдачи по дням с фильтром
-
-GET /SHOP_PLANS/{?merchantId,areaId,startAt, endAt}
-
-**response**
-
-Body
-
-```
-
-```
-
-#### **Получение графика работы пункта выдачи по дням**
-
-GET /shop_plan_agent/{?shopId}
-
-**response**
-
-Body
-
-```
-  {
-  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-  data: "2017-06-17T21:00:00Z",
-  balance: -2,
-  planShopShifts: [{
-    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    start: "2017-05-29T12:28:53.000Z",
-    end: "2017-05-29T12:28:53.000Z"
-  }],
-  planShopHours: [{
-    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    hours: 1,
-    couriers: 2
-  }, {
-    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    hours: 2,
-    couriers: 2
-  }]
-}
-```
-
-Получение графика работы пункта выдачи и агента
-
-PUT /shop_plan_swift/{?shiftId} Изменение смены 
-
-```
-{
-  planShopShifts: [{
-    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    start: "2017-05-29T12:28:53.000Z",
-    end: "2017-05-29T12:28:53.000Z"
-  }],
-}
-```
-
-PUT /shop_plan_hour_couriers/{?hourId} Изменение необходимого количества курьеров
-
-```
-{
- planShopHours: [{
-    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    hours: 1,
-    couriers: 3
-  },
-}
-
-```
-
-
-
-
-
-#### **Изменение нормативного количества агентов**
-
- PUT /shop_statstic{shopId}/update-agents_stat_norm
-
-**id **uuid (required) **Example:** 8b2c0888-4aff-11e7-80e5-005056ae40e3Уникальный идентификатор статистики пункта выдачиBody
-
-```
-{
-  "id": "37829de0-4459-11e7-80e3-005056ae0185",
-  "shopId": "72637ff2-443f-11e7-80e5-005056ae40e3",
-   "date": "2017-06-17T21:00:00Z",
-  "statistics": {
-    "hours": [{
-      "hour": 11,
-      "normAgentsCount": 2,
-    }],
-    "dayOfWeek": "monday",
-    "changeNormAt": "2017-05-29T12:28:53.000Z",
-  }
-```
-
-#### Изменение нормативного количества заказов
-
-PUT /shop_statstic{id}/update-orders_stat_norm
-
-```
-{
-  "id": "37829de0-4459-11e7-80e3-005056ae0185",
-  "shopId": "72637ff2-443f-11e7-80e5-005056ae40e3",
-   "date": "2017-06-17T21:00:00Z",
-  "statistics": {
-    "hours": [{
-      "hour": 11,
-      "normOrdersCount": 2,
-    }],
-    "dayOfWeek": "monday",
-    "changeNormAt": "2017-05-29T12:28:53.000Z",
-    
-  }
-```
 
 ## Timer2 
 
@@ -366,5 +530,9 @@ PUT /shop_statstic{id}/update-orders_stat_norm
 
  2. Сгруппировать данные поshopId, DayOfWeek(deliveredAt), HourOfDay(deliveredAt)И получить значенияAVG(agentId) - среднее кол-во курьеров в час и день неделиAVG(ID) - - среднее кол-во заказов в час и день недели
 
-    
+
+
+
+
+
 
