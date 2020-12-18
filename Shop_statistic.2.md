@@ -1,8 +1,6 @@
-## Статистика заказов по курьерам
+## Shop_statistic
 
-## /Shop_statistic
-
-### Описание 2
+### Описание 
 
 Назначение сервиса - создание статистик по различным показателям количества заказов и количеству курьеров на смену по часам
 
@@ -36,8 +34,6 @@
 
 **Получение списка статистик по пункту выдачи**
 
-
-
 GET /shop_statstic{?shopid} 
 
 **URI Parameters** 
@@ -66,9 +62,7 @@ GET /shop_statstic{?shopid}
 }]
 ```
 
-## График работы пункта выдачи
-
-##  /**Shop_schedule**
+##  **Shop_schedule**
 
 **Описание** 
 
@@ -82,6 +76,9 @@ GET /shop_statstic{?shopid}
 | ---------------- | --------- | ------------------------------------------- | ------------------------------------ |
 | id               | uuid      | Уникальный идентификатор                    | 72637ff2-443f-11e7-80e5-005056ae40e3 |
 | shopId           | uuid      | Уникальный идентификатор пункта выдачи      | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| merchantId       | uuid      | Уникальный идентификатор компании           | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| cityId           | uuid      | Уникальный идентификатор города             | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| areaId           | uuid      | Уникальный идентификатор локации            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
 | dayOfWeek        | char(255) | День недели                                 | monday                               |
 | workShift        | char(255) | Название смены                              | morning                              |
 | workingHoursFrom | datetime  | Время начала работы                         | 2017-05-29T11:58:59.000Z             |
@@ -130,11 +127,29 @@ GET /shop_statstic{?shopid}
 
 ### **API**
 
+#### Получение режимов работ пунктов выдачи
 
+GET /shop_schedule/{?merchantId,cityId,areaId, shopId,limit,page,sort}
+
+**response**
+
+Body
+
+```
+ [{
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]     
+   }]
+ }]
+```
 
 #### Получение режима работы пункта выдачи
-
-GET /shop_schedule/{?shopIdList} 
 
 GET /shop_schedule/{?shopId} 
 
@@ -143,43 +158,69 @@ GET /shop_schedule/{?shopId}
 Body
 
 ```
- [{
+ {
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "shedule": [{
+   "dayOfWeek": "monday",
      "workShifts": [{
        "workShift": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
-     }],
-     "dayOfWeek": "monday"
+     }]
    }]
- }]
-
+ }
 ```
-
-
 
 #### Изменение режима работы пункта выдачи
 
-PUT /shop_schedule/{?scheduleId} 
+PUT /shop_schedule/{?shopId} 
 
 **request** 
 
 Body
 
 ```
-"workShifts": [{
-  "workShift": "morning",
-  "workingHoursFrom": "2017-05-29T12:28:53.000Z",
-  "workingHoursTo": "2017-05-29T19:28:53.000Z"
-}],
-"dayOfWeek": "monday"
+ {
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+
 ```
+
+#### Удаление режима работы пункта выдачи
+
+DELETE /shop_shedule({?shopId})
 
 
 
 #### Получение режима работы курьера
 
 
+
+**response**
+
+Body
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shedule": [{
+   "dayOfWeek": "monday",
+     "workShifts": [{
+       "workShift": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
 
 
 
