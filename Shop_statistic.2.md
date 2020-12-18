@@ -87,16 +87,18 @@ GET /shop_statstic{?shopid}
 
 **График работы пункта выдачи** **по дням** (shopPlans)
 
-| Поле             | Тип      | Описание                                         | Пример                               |
-| ---------------- | -------- | ------------------------------------------------ | ------------------------------------ |
-| id               | uuid     | Уникальный идентификатор                         | 37829de0-4459-11e7-80e3-005056ae0185 |
-| shopId           | uuid     | Уникальный идентификатор пункта выдачи           | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| date             | datetime | Дата работы пункта выдачи                        | 2017-06-17T21:00:00Z                 |
-| planWorkingHours | num      | Плановое количество рабочих часов                | 9                                    |
-| factWorkingHours | num      | Фактическое количество рабочих часов (по DONE)   | 8                                    |
-| normAgentsCount  | num      | Количество агентов по нормативу                  | 6                                    |
-| planAgentsCount  | num      | Количество агентов в графике                     | 6                                    |
-| factAgentsCount  | num      | Фактическое количество агентов на день (по DONE) | 5                                    |
+| Поле             | Тип      | Описание                                              | Пример                               |
+| ---------------- | -------- | ----------------------------------------------------- | ------------------------------------ |
+| id               | uuid     | Уникальный идентификатор                              | 37829de0-4459-11e7-80e3-005056ae0185 |
+| shopId           | uuid     | Уникальный идентификатор пункта выдачи                | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| balance          | num      | Потребность в курьерах                                |                                      |
+| date             | datetime | Дата работы пункта выдачи                             | 2017-06-17T21:00:00Z                 |
+| workingHoursFrom | num      | Время начала работы по графику                        | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| workingHoursTo   | num      | Время завершения работы по графику                    | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| planSwiftId      | uuid     | Уникальный идентификатор смены графика работы         |                                      |
+| planHoursId      | uuid     | Уникальный идентификатор рабочего часа графика работы |                                      |
+| hours            | num      | Количество рабочих часов в день                       | 6                                    |
+|                  |          |                                                       |                                      |
 
 **Часы работы пункт выдачи**
 
@@ -233,46 +235,73 @@ GET /SHOP_PLANS/{?merchantId,areaId,startAt, endAt}
 Body
 
 ```
-Response
-  [{
-    "id": "37829de0-4459-11e7-80e3-005056ae0185",
-    "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    "date": "2017-05-29T12:28:53.000Z",
-    "planWorkingHours": 4,
-    "factWorkingHours": 5,
-    "normAgentsCount": 8,
-    "planAgentsCount": 6,
-    "factAgentsCount": 2
-  }]
+
 ```
 
 #### **Получение графика работы пункта выдачи по дням**
 
-GET /shop_plan_agent/{?shopId,startAt, endAt}
+GET /shop_plan_agent/{?shopId}
 
 **response**
 
 Body
 
 ```
-Response
-  [{
-    "id": "37829de0-4459-11e7-80e3-005056ae0185",
-    "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-    "date": "2017-05-29T12:28:53.000Z",
-    "planWorkingHours": 4,
-    "factWorkingHours": 5,
-    "normAgentsCount": 8,
-    "planAgentsCount": 6,
-    "factAgentsCount": 2
+  {
+  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  data: "2017-06-17T21:00:00Z",
+  balance: -2,
+  planShopShifts: [{
+    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    start: "2017-05-29T12:28:53.000Z",
+    end: "2017-05-29T12:28:53.000Z"
+  }],
+  planShopHours: [{
+    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    hours: 1,
+    couriers: 2
+  }, {
+    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    hours: 2,
+    couriers: 2
   }]
+}
 ```
 
 Получение графика работы пункта выдачи и агента
 
+PUT /shop_plan_swift/{?shiftId} Изменение смены 
+
+```
+{
+  planShopShifts: [{
+    shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    start: "2017-05-29T12:28:53.000Z",
+    end: "2017-05-29T12:28:53.000Z"
+  }],
+}
+```
+
+PUT /shop_plan_hour_couriers/{?hourId} Изменение необходимого количества курьеров
+
+```
+{
+ planShopHours: [{
+    hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+    hours: 1,
+    couriers: 3
+  },
+}
+
+```
+
+
+
+
+
 #### **Изменение нормативного количества агентов**
 
-PUT /shop_statstic{id}/update-agents_stat_norm
+ PUT /shop_statstic{shopId}/update-agents_stat_norm
 
 **id **uuid (required) **Example:** 8b2c0888-4aff-11e7-80e5-005056ae40e3Уникальный идентификатор статистики пункта выдачиBody
 
