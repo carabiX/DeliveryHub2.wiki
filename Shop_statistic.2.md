@@ -32,13 +32,12 @@
 | shopId           | uuid      | Уникальный идентификатор пункта выдачи | 72637ff2-443f-11e7-80e5-005056ae40e3                 |
 | homePointName    | char(255) | Наименование пункта базирования        | Автовская                                            |
 | homePointAddress | char(255) | Адрес пункта базирования               | САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123 |
-| agentList        |           | Список привязанных курьеров            |                                                      |
 
 ##### API
 
 ###### Получение пунктов базирования
 
-GET /home_points/{?merchantId,cityId,areaId, homePointId, limit,page,sort}
+GET /home_points/{?cityId, limit,page,sort}
 
 **response**
 
@@ -62,14 +61,14 @@ GET /home_points/{?homePointId}
 **response**
 
 ```
- [{
+ {
    "Id": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "cityId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "areaId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "homePointName": "Автовская",
    "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
- }]
+ }
 ```
 
 ###### Передача пункта базирования
@@ -79,14 +78,14 @@ POST /home_points/{?homePointId}
 request
 
 ```
- [{
+ {
    "Id": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "cityId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "areaId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "homePointName": "Автовская",
    "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
- }]
+ }
 ```
 
 ###### Удаление пункта базирования
@@ -143,8 +142,8 @@ Body
    "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "homePointShedule": [{
    "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
+     "shifts": [{
+       "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
      }]
@@ -163,8 +162,8 @@ request
    "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "homePointShedule": [{
    "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
+     "shifts": [{
+       "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
      }]
@@ -187,8 +186,8 @@ Body
    "homePoint": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "homePointShedule": [{
    "dayOfWeek": "monday",
-     "workShifts": [{
-       "workShift": "morning",
+     "shifts": [{
+       "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
      }]
@@ -228,7 +227,7 @@ Body
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "agentShifts": [{
+     "shifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
@@ -246,7 +245,7 @@ PUT /agent_schedule/{?agentId}
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "agentShifts": [{
+     "shifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
@@ -266,7 +265,7 @@ request
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "agentShifts": [{
+     "shifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
