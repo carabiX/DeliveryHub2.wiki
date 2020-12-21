@@ -37,7 +37,7 @@
 
 ###### Получение пунктов базирования
 
-GET /home_points/{?cityId, limit,page,sort}
+GET /home_points{?cityId, limit,page,sort}
 
 **response**
 
@@ -56,7 +56,7 @@ body
 
 ###### Получение пункта базирования
 
-GET /home_points/{?homePointId}
+GET /home_points{?homePointId}
 
 **response**
 
@@ -73,7 +73,7 @@ GET /home_points/{?homePointId}
 
 ###### Передача пункта базирования
 
-POST /home_points/{?homePointId}
+POST /home_points{?homePointId}
 
 request
 
@@ -90,7 +90,7 @@ request
 
 ###### Удаление пункта базирования
 
-DELETE /home_points/{?homePointId}
+DELETE /home_points{?homePointId}
 
 #### Режим работы пункта базирования (homePointShedule)
 
@@ -109,7 +109,7 @@ DELETE /home_points/{?homePointId}
 
 ###### Получение режимов работ пунктов базирования
 
-GET /homePoint_schedule/{?merchantId,cityId,areaId, homePointId,limit,page,sort}
+GET /homePoint_schedule{?cityId, limit,page,sort}
 
 **response**
 
@@ -118,6 +118,8 @@ Body
 ```
  [{
    "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointName": "Автовская",
+   "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
    "homePointShedule": [{
    "dayOfWeek": "monday",
      "shifts": [{
@@ -131,7 +133,7 @@ Body
 
 ###### Получение режима работы пункта базирования
 
-GET /homePoint_schedule/{?homePointId} 
+GET /homePoint_schedule{?homePointId} 
 
 **response**
 
@@ -153,7 +155,7 @@ Body
 
 ###### Передача режима работы пункта базирования
 
-POST /homePoint_schedule/{?homePointId} 
+POST /homePoint_schedule{?homePointId} 
 
 request  
 
@@ -175,7 +177,7 @@ request
 
 ###### Изменение режима работы пункта базирования
 
-PUT /homePoint_schedule/{?homePointId} 
+PUT /homePoint_schedule{?homePointId} 
 
 **request** 
 
@@ -214,9 +216,33 @@ DELETE /homePoint_shedule({?homePointId})
 
 ##### API
 
+###### Получение режимов работ работы курьеров для пункта базирования
+
+GET /agent_schedule{?homePointId, limit,page,sort}
+
+Body
+
+```
+ {
+   "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "ФИО"
+   "Телефон"
+   "agentShedule": [{
+   "dayOfWeek": "monday",
+     "shifts": [{
+       "shiftName": "morning",
+       "workingHoursFrom": "2017-05-29T12:28:53.000Z",
+       "workingHoursTo": "2017-05-29T19:28:53.000Z"
+     }]
+   }]
+ }
+```
+
+###### 
+
 ###### Получение режима работы курьера
 
-GET /agent_schedule/{?agentId} 
+GET /agent_schedule{?agentId} 
 
 **response**
 
@@ -225,6 +251,8 @@ Body
 ```
  {
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "ФИО"
+   "Телефон"
    "agentShedule": [{
    "dayOfWeek": "monday",
      "shifts": [{
@@ -238,7 +266,7 @@ Body
 
 ###### Изменение режима работы курьера
 
-PUT /agent_schedule/{?agentId} 
+PUT /agent_schedule{?agentId} 
 
 ```
  {
@@ -256,7 +284,7 @@ PUT /agent_schedule/{?agentId}
 
 ###### Передача режима работы курьера
 
-POST /agent_schedule/{?agentId} 
+POST /agent_schedule{?agentId} 
 
 request 
 
@@ -276,7 +304,7 @@ request
 
 ###### Удаление режима работы курьера
 
-DELETE /agent_schedule/{?agentId}
+DELETE /agent_schedule{?agentId}
 
 #### График работы пункта выдачи по дням (homePointPlans)
 
@@ -302,9 +330,9 @@ DELETE /agent_schedule/{?agentId}
 
 ##### API
 
-###### Получение графиков работ пунктов базирования по дням с фильтром
+###### Получение графиков работ пунктов базирования по дням с фильтром по городу
 
-GET /homePoint_plan/{?merchantId, cityId, areaId, homePointId,  homePointStartDate, homePointEndDate}
+GET /homePoint_plan{?cityId, homePointStartDate, homePointEndDate}
 
 **response**
 
@@ -315,6 +343,7 @@ Body
   homePointId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
   homePointDate: "2017-06-17T21:00:00Z",
   homePointAgentsBalance: -2,
+  homePointAgentsTotal: 100,
   homePointPlanShifts: [{
     shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     swiftName: "morning",
@@ -326,7 +355,7 @@ Body
 
 ###### Получение графика работы пункта базирования по дням
 
-GET /homePoint_plan_day/{?homePointId, homePointStartDate, homePointEndDate}
+GET /homePoint_plan_day{?homePointId, homePointStartDate, homePointEndDate}
 
 **response**
 
@@ -337,6 +366,7 @@ Body
   homePointId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
   homePointDate: "2017-06-17T21:00:00Z",
   homePointAgentsBalance: -2,
+  homePointAgentsTotal: 100,
   homePointPlanShifts: [{
     shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     swiftName: "morning",
@@ -348,7 +378,7 @@ Body
 
 ###### Изменение смены графика пункты базирования 
 
-PUT /homePoint/{?shiftId} 
+PUT /homePoint{?shiftId} 
 
 ```
 {
@@ -382,7 +412,7 @@ PUT /homePoint/{?shiftId}
 
 ###### Получение графика работы пункта базирования по часам дня
 
-GET /homePoint_plan_hours/{?homePointId, homePointDateId}
+GET /homePoint_plan_hours{?homePointId, homePointDateId}
 
 ```
 {
@@ -403,7 +433,7 @@ GET /homePoint_plan_hours/{?homePointId, homePointDateId}
 
 ###### Изменение настроек количества курьеров на конкретный час пункта выдачи
 
-PUT /homePoint_plan_hour_couriers/{?hourId} 
+PUT /homePoint_plan_hour_couriers{?hourId} 
 
 ```
 {
@@ -440,7 +470,7 @@ PUT /homePoint_plan_hour_couriers/{?hourId}
 
 ###### Получение графика работы курьера
 
-GET /agent_plan/{?agentId} 
+GET /agent_plan{?agentId} 
 
 **response**
 
@@ -463,7 +493,7 @@ body
 
 ###### Передача графика работы курьера 
 
-POST  /agent_plan/{?agentId} 
+POST  /agent_plan{?agentId} 
 
 request 
 
@@ -484,7 +514,7 @@ request
 
 ###### Изменение графика работы курьера 
 
-PUT /agent_plan/{?agentId} 
+PUT /agent_plan{?agentId} 
 
 ```
  {
@@ -503,7 +533,11 @@ PUT /agent_plan/{?agentId}
 
 ###### Удаление графика работы курьера
 
-DELETE  /agent_plan/{?agentId} 
+DELETE  /agent_plan{?agentId} 
+
+
+
+## Статистика выполнения заказов на период
 
 ## Shop_statistic
 
