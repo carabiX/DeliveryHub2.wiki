@@ -1,26 +1,116 @@
-##  **Shop_schedule**
+
+
+
+
+## Глоссарий
+
+**Локация (area)** - зона, в которой находятся, привязанные к ней Пункты выдачи и к которой привязан определенный Пункт базирования 
+
+**Пункт базирования (home point)** - место, принадлежащее конкретной Локации, где курьеры отмечают о выходе и закрытии смены, получают и сдают инвентарь для доставки заказов.
+
+**Пункт выдачи (shop)** - место передачи курьеру готовой продукции для доставки. Пункты выдачи привязаны к определенной Локации.  
+
+**Курьер** **(agent)** - физическое лицо, осуществляющее доставку готовой продукции до клиента. Привязаны к определенной Локации.
+
+
+
+##  homePoint_schedule
 
 **Описание** 
 
-Сервис предназначен для формирования режима, графика работы пункта выдачи и курьера
+Сервис предназначен для формирования режима, графика работы пункта базирования и курьера
 
-#### Режим работы пункта выдачи (shopShedule)
+#### Пункты базирования 
 
-**Модель данных**
+Модель данных
 
-| Поле             | Тип       | Описание                               | Пример                               |
-| ---------------- | --------- | -------------------------------------- | ------------------------------------ |
-| shopId           | uuid      | Уникальный идентификатор пункта выдачи | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| dayOfWeek        | char(255) | День недели                            | monday                               |
-| shiftName        | char(255) | Название рабочей смены                 | morning                              |
-| workingHoursFrom | datetime  | Время начала смены                     | 2017-05-29T11:58:59.000Z             |
-| workingHoursTo   | datetime  | Время завершения смены                 | 2017-05-29T11:58:59.000Z             |
+| Поле             | Тип       | Описание                               | Пример                                               |
+| ---------------- | --------- | -------------------------------------- | ---------------------------------------------------- |
+| id               | uuid      | Уникальный идентификатор               | 72637ff2-443f-11e7-80e5-005056ae40e3                 |
+| cityId           | uuid      | Уникальный идентификатор города        | 72637ff2-443f-11e7-80e5-005056ae40e3                 |
+| areaId           | uuid      | Уникальный идентификатор локации       | 72637ff2-443f-11e7-80e5-005056ae40e3                 |
+| shopId           | uuid      | Уникальный идентификатор пункта выдачи | 72637ff2-443f-11e7-80e5-005056ae40e3                 |
+| homePointName    | char(255) | Наименование пункта базирования        | Автовская                                            |
+| homePointAddress | char(255) | Адрес пункта базирования               | САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123 |
+| agentList        |           | Список привязанных курьеров            |                                                      |
 
 ##### API
 
-###### Получение режимов работ пунктов выдачи
+###### Получение пунктов базирования
 
-GET /shop_schedule/{?merchantId,cityId,areaId, shopId,limit,page,sort}
+GET /home_points/{?merchantId,cityId,areaId, homePointId, limit,page,sort}
+
+**response**
+
+body 
+
+```
+ [{
+   "Id": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "cityId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "areaId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointName": "Автовская",
+   "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
+ }]
+```
+
+###### Получение пункта базирования
+
+GET /home_points/{?homePointId}
+
+**response**
+
+```
+ [{
+   "Id": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "cityId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "areaId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointName": "Автовская",
+   "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
+ }]
+```
+
+###### Передача пункта базирования
+
+POST /home_points/{?homePointId}
+
+request
+
+```
+ [{
+   "Id": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "cityId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "areaId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointName": "Автовская",
+   "homePointAddress": "САНКТ-ПЕТЕРБУРГ, НОВГОРОДСКАЯ УЛ., дом № 12, кв. 123",
+ }]
+```
+
+###### Удаление пункта базирования
+
+DELETE /home_points/{?homePointId}
+
+#### Режим работы пункта базирования (homePointShedule)
+
+**Модель данных**
+
+| Поле             | Тип       | Описание                                    | Пример                               |
+| ---------------- | --------- | ------------------------------------------- | ------------------------------------ |
+| homePointId      | uuid      | Уникальный идентификатор пункта базирования | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| homePointName    | char(255) | Наименование пункта базирования             | Автовская                            |
+| dayOfWeek        | char(255) | День недели                                 | monday                               |
+| shiftName        | char(255) | Название рабочей смены                      | morning                              |
+| workingHoursFrom | datetime  | Время начала смены                          | 2017-05-29T11:58:59.000Z             |
+| workingHoursTo   | datetime  | Время завершения смены                      | 2017-05-29T11:58:59.000Z             |
+
+##### API
+
+###### Получение режимов работ пунктов базирования
+
+GET /homePoint_schedule/{?merchantId,cityId,areaId, homePointId,limit,page,sort}
 
 **response**
 
@@ -28,8 +118,8 @@ Body
 
 ```
  [{
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
+   "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointShedule": [{
    "dayOfWeek": "monday",
      "shifts": [{
        "shiftName": "morning",
@@ -40,9 +130,9 @@ Body
  }]
 ```
 
-###### Получение режима работы пункта выдачи
+###### Получение режима работы пункта базирования
 
-GET /shop_schedule/{?shopId} 
+GET /homePoint_schedule/{?homePointId} 
 
 **response**
 
@@ -50,8 +140,8 @@ Body
 
 ```
  {
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
+   "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointShedule": [{
    "dayOfWeek": "monday",
      "workShifts": [{
        "workShift": "morning",
@@ -62,16 +152,16 @@ Body
  }
 ```
 
-###### Передача режима работы пункта выдачи
+###### Передача режима работы пункта базирования
 
-POST /shop_schedule/{?shopId} 
+POST /homePoint_schedule/{?homePointId} 
 
 request  
 
 ```
  {
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shedule": [{
+   "homePointId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointShedule": [{
    "dayOfWeek": "monday",
      "workShifts": [{
        "workShift": "morning",
@@ -84,9 +174,9 @@ request
 
 
 
-###### Изменение режима работы пункта выдачи
+###### Изменение режима работы пункта базирования
 
-PUT /shop_schedule/{?shopId} 
+PUT /homePoint_schedule/{?homePointId} 
 
 **request** 
 
@@ -94,8 +184,8 @@ Body
 
 ```
  {
-   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-   "shopShedule": [{
+   "homePoint": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+   "homePointShedule": [{
    "dayOfWeek": "monday",
      "workShifts": [{
        "workShift": "morning",
@@ -106,9 +196,9 @@ Body
  }
 ```
 
-###### Удаление режима работы пункта выдачи 
+###### Удаление режима работы пункта базирования
 
-DELETE /shop_shedule({?shopId})
+DELETE /homePoint_shedule({?homePointId})
 
 #### Режим работы курьера 
 
@@ -138,7 +228,7 @@ Body
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "shifts": [{
+     "agentShifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
@@ -156,7 +246,7 @@ PUT /agent_schedule/{?agentId}
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "shifts": [{
+     "agentShifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
@@ -176,7 +266,7 @@ request
    "agentId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
    "agentShedule": [{
    "dayOfWeek": "monday",
-     "shifts": [{
+     "agentShifts": [{
        "shiftName": "morning",
        "workingHoursFrom": "2017-05-29T12:28:53.000Z",
        "workingHoursTo": "2017-05-29T19:28:53.000Z"
@@ -185,33 +275,37 @@ request
  }
 ```
 
-
-
 ###### Удаление режима работы курьера
 
 DELETE /agent_schedule/{?agentId}
 
-
-
-#### График работы пункта выдачи по дням (shopPlans)
+#### График работы пункта выдачи по дням (homePointPlans)
 
 Модель данных
 
-| Поле              | Тип       | Описание                                      | Пример                               |
-| ----------------- | --------- | --------------------------------------------- | ------------------------------------ |
-| shopId            | uuid      | Уникальный идентификатор пункта выдачи        | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| shopDate          | datetime  | Дата работы пункта выдачи                     | 2017-06-17T21:00:00Z                 |
-| shopAgentsBalance | num       | Потребность в курьерах                        | -2                                   |
-| swiftId           | uuid      | Уникальный идентификатор смены графика работы | 37829de0-4459-11e7-80e3-005056ae0185 |
-| swiftName         | char(255) | Название смены                                | morning                              |
-| workingHoursFrom  | num       | Время начала работы по графику                | 72637ff2-443f-11e7-80e5-005056ae40e3 |
-| workingHoursTo    | num       | Время завершения работы по графику            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| Поле                   | Тип       | Описание                                      | Пример                               |
+| ---------------------- | --------- | --------------------------------------------- | ------------------------------------ |
+| homePointId            | uuid      | Уникальный идентификатор пункта выдачи        | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| homePointDate          | datetime  | Дата работы пункта выдачи                     | 2017-06-17T21:00:00Z                 |
+| homePointAgentsBalance | num       | Потребность в курьерах                        | -2                                   |
+| swiftId                | uuid      | Уникальный идентификатор смены графика работы | 37829de0-4459-11e7-80e3-005056ae0185 |
+| swiftName              | char(255) | Название смены                                | morning                              |
+| workingHoursFrom       | num       | Время начала работы по графику                | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+| workingHoursTo         | num       | Время завершения работы по графику            | 72637ff2-443f-11e7-80e5-005056ae40e3 |
+
+##### Алгоритм работы
+
+Генерация расписания работы магазина на след неделю(пт по умолчанию)
+
+1. Получить режим работы магазина 
+2. Получить последний созданный день графика работы
+3. Создать график работы на homePoint_SETTING/homePoint_PLAN_PERIOD
 
 ##### API
 
-###### Получение графиков работ пунктов выдачи по дням с фильтром
+###### Получение графиков работ пунктов базирования по дням с фильтром
 
-GET /shop_plans/{?merchantId, cityId, areaId, shopId,  shopStartDate, shopEndDate}
+GET /homePoint_plan/{?merchantId, cityId, areaId, homePointId,  homePointStartDate, homePointEndDate}
 
 **response**
 
@@ -219,10 +313,10 @@ Body
 
 ```
  [{
-  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-  shopDate: "2017-06-17T21:00:00Z",
-  shopAgentsBalance: -2,
-  planShopShifts: [{
+  homePointId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  homePointDate: "2017-06-17T21:00:00Z",
+  homePointAgentsBalance: -2,
+  homePointPlanShifts: [{
     shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     swiftName: "morning",
     workingHoursFrom: "2017-05-29T12:28:53.000Z",
@@ -231,9 +325,9 @@ Body
 }]
 ```
 
-###### Получение графика работы пункта выдачи по дням
+###### Получение графика работы пункта базирования по дням
 
-GET /shop_plans_day/{?shopId, shopStartDate, shopEndDate}
+GET /homePoint_plan_day/{?homePointId, homePointStartDate, homePointEndDate}
 
 **response**
 
@@ -241,10 +335,10 @@ Body
 
 ```
 {
-  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-  shopDate: "2017-06-17T21:00:00Z",
-  shopAgentsBalance: -2,
-  planShopShifts: [{
+  homePointId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  homePointDate: "2017-06-17T21:00:00Z",
+  homePointAgentsBalance: -2,
+  homePointPlanShifts: [{
     shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     swiftName: "morning",
     workingHoursFrom: "2017-05-29T12:28:53.000Z",
@@ -253,13 +347,13 @@ Body
 }
 ```
 
-###### Изменение смены графика пункты выдачи
+###### Изменение смены графика пункты базирования 
 
-PUT /shop_plan_swift/{?shiftId} 
+PUT /homePoint/{?shiftId} 
 
 ```
 {
-  planShopShifts: [{
+  homePointPlanShifts: [{
   	shiftId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     swiftName: "morning",
     workingHoursFrom: "2017-05-29T12:28:53.000Z",
@@ -274,35 +368,35 @@ PUT /shop_plan_swift/{?shiftId}
 
 ##### API
 
-| Поле              | Тип      | Описание                                         | Пример                               |
-| ----------------- | -------- | ------------------------------------------------ | ------------------------------------ |
-| shopId            | uuid     | Уникальный идентификатор пункта выдачи           | 37829de0-4459-11e7-80e3-005056ae0185 |
-| shopDate          | datetime | Дата работы пункта выдачи                        | 2017-05-29T11:58:59.000Z             |
-| hourId            | uuid     | Уникальный идентификатор рабочего часа           | 37829de0-4459-11e7-80e3-005056ae0185 |
-| hour              | num      | Рабочий час (от 1 до 24)                         | 3                                    |
-| hourAgentsBalance | num      | Потребность в курьерах на час                    | -5                                   |
-| expectedOrders    | num      | Ожидаемое количество заказов                     | 10                                   |
-| factAgents        | num      | Количество агентов в графике                     | 5                                    |
-| needAgents        | num      | Необходимое количество агентов                   | 6                                    |
-| statAgents        | num      | Статистически зафиксированное количество агентов | 6                                    |
-| agentWorkLoad     | float    | Коэффициент загруженности агента                 | 3.5                                  |
+| Поле                | Тип      | Описание                                         | Пример                               |
+| ------------------- | -------- | ------------------------------------------------ | ------------------------------------ |
+| homePointId         | uuid     | Уникальный идентификатор пункта выдачи           | 37829de0-4459-11e7-80e3-005056ae0185 |
+| homePointDate       | datetime | Дата работы пункта выдачи                        | 2017-05-29T11:58:59.000Z             |
+| hourId              | uuid     | Уникальный идентификатор рабочего часа           | 37829de0-4459-11e7-80e3-005056ae0185 |
+| hour                | num      | Рабочий час (от 1 до 24)                         | 3                                    |
+| hourAgentsBalance   | num      | Потребность в курьерах на час                    | -5                                   |
+| expectedOrdersCount | num      | Ожидаемое количество заказов                     | 10                                   |
+| factAgentsCount     | num      | Количество агентов в графике                     | 5                                    |
+| needAgentsCount     | num      | Необходимое количество агентов                   | 6                                    |
+| statAgentsCount     | num      | Статистически зафиксированное количество агентов | 6                                    |
+| agentWorkLoad       | float    | Коэффициент загруженности агента                 | 3.5                                  |
 
-###### Получение графика работы пункта выдачи по часам дня
+###### Получение графика работы пункта базирования по часам дня
 
-GET /shop_plans_hours/{?shopId, shopDateId}
+GET /homePoint_plan_hours/{?homePointId, homePointDateId}
 
 ```
 {
-  shopId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-  shopDate: "2017-06-17T21:00:00Z",
-  planShopHours: [{
+  homePointId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
+  homePointDate: "2017-06-17T21:00:00Z",
+  homePointPlanHours: [{
     hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     hour: 1,
     hourAgentsBalance: 1,
     expectedOrders: 10,
-    factAgents: 3,
-    needAgents: 5,
-    statAgents: 3,
+    factAgentsCount: 3,
+    needAgentsCount: 5,
+    statAgentsCount: 3,
     agentWorkload: 3,2
   }]
 }
@@ -310,18 +404,18 @@ GET /shop_plans_hours/{?shopId, shopDateId}
 
 ###### Изменение настроек количества курьеров на конкретный час пункта выдачи
 
-PUT /shop_plan_hour_couriers/{?hourId} 
+PUT /homePoint_plan_hour_couriers/{?hourId} 
 
 ```
 {
- planShopHours: [{
+ homePointPlanHours: [{
     hourId: "50972ada-7f16-4e4d-b310-fcf51be43f7a",
     hour: 1,
     hourAgentsBalance: 1,
-    expectedOrders: 10,
-    factAgents: 3,
-    needAgents: 5,
-    statAgents: 3,
+    expectedOrdersCount: 10,
+    factAgentsCount: 3,
+    needAgentsCount: 5,
+    statAgentsCount: 3,
     agentWorkload: 3,2
   },
 }
@@ -430,25 +524,26 @@ DELETE  /agent_plan/{?agentId}
 
 **Статистика по заказам и курьерам пункта выдачи**
 
-| Поле            | Тип       | Описание                                                     | Пример                                 |
-| --------------- | --------- | ------------------------------------------------------------ | -------------------------------------- |
-| id              | uuid      | Уникальный идентификатор                                     | “37829de0-4459-11e7-80e3-005056ae0185" |
-| areaId          | uuid      | Уникальный идентификатор локации                             | “37829de0-4459-11e7-80e3-005056ae0185" |
-| shopId          | uuid      | Уникальный идентификатор пункта выдачи                       | “37829de0-4459-11e7-80e3-005056ae0185" |
-| dayOfWeek       | char(255) | День недели                                                  | monday                                 |
-| hour            | int       | Конкретный час дня недели                                    | 01                                     |
-| normOrdersCount | int       | Нормативное количество заказов на конкретный час             | 12                                     |
-| normAgentsCount | int       | Нормативное количество потребности в курьерах на конкретный час | 12                                     |
-| statOrdersCount | int       | Статистика количества  выполненных заказов на конкретный час | 12                                     |
-| statAgentsCount | int       | Статистика количества курьеров на конкретный час по выполненным заказам | 8                                      |
-| changeNormAt    | datetime  | Дата внесения нормативов                                     | 2017-05-29T11:58:59.000Z               |
-| statAt          | datetime  | Дата записи статистики                                       | 2017-05-29T11:58:59.000Z               |
+| Поле                                       | Тип       | Описание                                                     | Пример                                 |
+| ------------------------------------------ | --------- | ------------------------------------------------------------ | -------------------------------------- |
+| id                                         | uuid      | Уникальный идентификатор                                     | “37829de0-4459-11e7-80e3-005056ae0185" |
+| areaId                                     | uuid      | Уникальный идентификатор локации                             | “37829de0-4459-11e7-80e3-005056ae0185" |
+| shoptId                                    | uuid      | Уникальный идентификатор пункта выдачи                       | “37829de0-4459-11e7-80e3-005056ae0185" |
+| dayOfWeek                                  | char(255) | День недели                                                  | monday                                 |
+| hour                                       | int       | Конкретный час дня недели                                    | 01                                     |
+| expectedOrdersCount                        | int       | Нормативное (Ожидаемое) количество заказов на конкретный час | 12                                     |
+| needAgentsCount                            | int       | Нормативное (Необходимое) количество курьеров на конкретный час | 12                                     |
+| statOrdersCount (будет ли использоваться?) | int       | Статистика количества  выполненных заказов на конкретный час | 12                                     |
+| statAgentsCount                            | int       | Статистика количества курьеров на конкретный час по выполненным заказам | 8                                      |
+| changeNormAt                               | datetime  | Дата внесения нормативов                                     | 2017-05-29T11:58:59.000Z               |
+| statAt                                     | datetime  | Дата записи статистики                                       | 2017-05-29T11:58:59.000Z               |
+|                                            |           |                                                              |                                        |
 
 ### API
 
-**Получение списка статистик по пункту выдачи**
+Получение списка статистик по пункту выдачи
 
-GET /shop_statstic{?shopid} 
+GET /homePoint_statstic{?homePointid} 
 
 **URI Parameters** 
 
@@ -460,14 +555,13 @@ GET /shop_statstic{?shopid}
 [{
   "id": "37829de0-4459-11e7-80e3-005056ae0185",
   "shopId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
-  "areId": "50972ada-7f16-4e4d-b310-fcf51be43f7a",
   "statistics": {
     "hours": [{
       "hour": 11, 
-      "normAgentsCount": 2,
-      "normOrdersCount": 5,
-      "statAgentsCount": 4,
-      "statOrdersCount": 7
+      "expectedOrdersCount": 2,
+      "needAgentsCount": 4,
+      "statOrdersCount ": 4,
+      "statAgentsCount": 7
     }],
     "dayOfWeek": "monday"
   }
@@ -477,32 +571,6 @@ GET /shop_statstic{?shopid}
 ```
 
 ##  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Timer2 
 
@@ -529,6 +597,10 @@ GET /shop_statstic{?shopid}
 1. Получить список заказов по пункту выдачи за определенный период
 
  2. Сгруппировать данные поshopId, DayOfWeek(deliveredAt), HourOfDay(deliveredAt)И получить значенияAVG(agentId) - среднее кол-во курьеров в час и день неделиAVG(ID) - - среднее кол-во заказов в час и день недели
+
+ 3. Рассчитывать след. Дату запуска статистика SHOP_STAT.LOGЗаписывать или создавать запись в журналLAST_RUN = текущая датаNEXT_RUN = LAST_RUN + SETTING. STAT_SHOP_PERIOD INT * 30
+
+    
 
 
 
